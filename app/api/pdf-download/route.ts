@@ -3,6 +3,7 @@ import { revalidateTag } from "next/cache";
 import { db } from "@/db";
 import { pdfDownloads } from "@/db/schema";
 import { eq, and, inArray, notInArray, count } from "drizzle-orm";
+import { isFreeGuideSlug } from "@/lib/lead-magnets";
 import { PDF_SLUGS, PDF_LEAD_CATEGORY, type PdfProduct, sendPdfDeliveryEmail, sendPdfLeadAdminEmail } from "@/lib/email/pdf-delivery";
 import { shouldSkipInternalNotification, shouldSuppressReportEmails } from "@/lib/email/suppression";
 import { prisma } from "@/lib/prisma";
@@ -99,9 +100,11 @@ export async function GET(req: NextRequest) {
 
     const alreadyDownloaded = Number(ipRow?.value ?? 0) > 0;
 
+    // The two Comprehensive Guides are free without a limit; only the occupation list still uses the shared pool.
+    const guideIsFree = isFreeGuideSlug(slug);
     return Response.json({
-      isFree,
-      freeRemaining,
+      isFree: guideIsFree || isFree,
+      freeRemaining: guideIsFree ? null : freeRemaining,
       totalDownloads,
       alreadyDownloaded,
       slug,

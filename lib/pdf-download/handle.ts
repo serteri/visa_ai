@@ -8,7 +8,7 @@
  *   200 { success, delivered: false, downloadUrl }       stored, but no email went out (provider failure, or a suppressed test/admin address):
  *                                                        the ledger row is released on a failure, and the visitor gets the link
  */
-import { FORM_TEXT, pdfPath, pick, PDF_SLUGS } from "@/lib/lead-magnets";
+import { FORM_TEXT, isFreeGuideSlug, pdfPath, pick, PDF_SLUGS } from "@/lib/lead-magnets";
 import { validateLeadFields } from "@/lib/lead-magnet-validation";
 import type { PdfDeliveryResult } from "@/lib/email/pdf-delivery";
 
@@ -50,7 +50,7 @@ export async function handlePdfDownload(input: { body: Record<string, unknown>; 
   const excluded = deps.isExcludedEmail(normalizedEmail);
   if (!excluded) {
     if ((await deps.countByIpAndSlug(ip, slug)) > 0) return { status: 409, json: { error: pick(FORM_TEXT.alreadyDownloaded, locale), alreadyDownloaded: true } };
-    if ((await deps.countRealTotal()) >= FREE_LIMIT) return { status: 402, json: { error: pick(FORM_TEXT.generic, locale), paymentRequired: true } };
+    if (!isFreeGuideSlug(slug) && (await deps.countRealTotal()) >= FREE_LIMIT) return { status: 402, json: { error: pick(FORM_TEXT.generic, locale), paymentRequired: true } };
   }
 
   const ledgerId = await deps.insertLedgerRow({ full_name, email: normalizedEmail, phone, ip, slug, termsAt });

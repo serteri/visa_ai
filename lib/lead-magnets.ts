@@ -17,6 +17,12 @@ export const PDF_SLUGS = {
 
 export type PdfProduct = keyof typeof PDF_SLUGS;
 
+/**
+ * The two Comprehensive Guides (Turkish and Global English) are free for everyone: no shared free-slot limit, no payment path. Only the occupation
+ * list still counts against the shared pool (lib/pdf-download/handle.ts FREE_LIMIT).
+ */
+export const isFreeGuideSlug = (slug: string | null | undefined): boolean => slug === PDF_SLUGS.turkish || slug === PDF_SLUGS.global;
+
 type L3 = { en: string; tr: string; zh: string };
 
 export type LeadMagnet = {

@@ -9,7 +9,7 @@ import { StripeCheckoutButton } from "@/components/stripe-checkout-button";
 import { getProductPriceDisplay } from "@/lib/pricing";
 import { TermsGate, TermsGateLink } from "@/components/terms-gate";
 import { COUNTRY_CODES, defaultCountryCodeForLocale, dialForCountryCode } from "@/lib/country-codes";
-import { LEAD_MAGNETS, FORM_TEXT, pick, type PdfProduct } from "@/lib/lead-magnets";
+import { LEAD_MAGNETS, FORM_TEXT, isFreeGuideSlug, pick, type PdfProduct } from "@/lib/lead-magnets";
 import { validateLeadFields, type LeadFieldErrors } from "@/lib/lead-magnet-validation";
 import { submitLead } from "@/lib/lead-magnet-client";
 import { LeadMagnetResult } from "@/components/lead-magnet-result";
@@ -181,7 +181,8 @@ export function PdfDownloadModal({
     setError(outcome.message);
   }
 
-  const isFree = status?.isFree ?? true;
+  // The two Comprehensive Guides are always free; only the occupation list can still hit the shared free-slot limit.
+  const isFree = isFreeGuideSlug(slug) || (status?.isFree ?? true);
   const alreadyDownloaded = status?.alreadyDownloaded ?? false;
 
   const titleText = pick(magnet.title, locale);

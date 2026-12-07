@@ -44,6 +44,14 @@ export function buildSitemap(): MetadataRoute.Sitemap {
 
   entries.push({ url: publicUrl("en", "/resources/for-migration-professionals") });
 
+  // /australia-guide: English and Turkish only, hreflang pair plus x-default (no zh-Hans entry: it redirects to the English page).
+  for (const locale of ["en", "tr"] as const) {
+    entries.push({
+      url: publicUrl(locale, "/australia-guide"),
+      alternates: { languages: { en: publicUrl("en", "/australia-guide"), tr: publicUrl("tr", "/australia-guide"), "x-default": publicUrl("en", "/australia-guide") } },
+    });
+  }
+
   // /guide is a product page that exists in English only: one entry, no hreflang alternates. /tr/guide and /zh-Hans/guide are permanent redirects to it (next.config.ts), so they are not listed.
   entries.push({ url: publicUrl("en", "/guide") });
 

@@ -1,3 +1,4 @@
+import { ONSHORE_CHARGE } from "@/lib/guides/onshore-charge";
 import { reportDisclaimer } from "@/lib/reports/report-disclaimer";
 import {
   CURRENT_CSIT,
@@ -5114,23 +5115,23 @@ function buildPointsBoosterSimulator(
 // Indicative government application charges by subclass
 // Source: Australian Government Department of Home Affairs (subject to change)
 const GOV_FEES_EN: Record<string, string> = {
-  "500": "From AUD 2,000 (unless exempt)",
+  "500": `From AUD 2,000 (unless exempt). ${ONSHORE_CHARGE.reportNote.en}`,
   "482": "From AUD 4,015 (base application charge)",
-  "485": "From AUD 4,600",
+  "485": `From AUD 4,600. ${ONSHORE_CHARGE.reportNote.en}`,
   "189": `From AUD ${JULY_2026_189_BASE_COST_AUD.toLocaleString("en-AU")} (main applicant)`,
   "190": `From about AUD ${JULY_2026_190_491_BASE_COST_AUD.toLocaleString("en-AU")} (main applicant)`,
   "491": `From about AUD ${JULY_2026_190_491_BASE_COST_AUD.toLocaleString("en-AU")} (main applicant)`,
-  "820": "From AUD 11,710 (most applicants) — covers both the temporary (820) and permanent (801) stages",
+  "820": `From AUD 11,710 (most applicants) — covers both the temporary (820) and permanent (801) stages. ${ONSHORE_CHARGE.reportNote.en}`,
   "801": "No separate fee — already paid as part of the subclass 820 application",
 };
 const GOV_FEES_TR: Record<string, string> = {
-  "500": "AUD 2.000'den itibaren (muaf olmayan başvurular için)",
+  "500": `AUD 2.000'den itibaren (muaf olmayan başvurular için). ${ONSHORE_CHARGE.reportNote.tr}`,
   "482": "AUD 4.015'ten itibaren (temel başvuru ücreti)",
-  "485": "AUD 4.600'dan itibaren",
+  "485": `AUD 4.600'dan itibaren. ${ONSHORE_CHARGE.reportNote.tr}`,
   "189": `AUD ${JULY_2026_189_BASE_COST_AUD.toLocaleString("tr-TR")}'ten itibaren (ana başvurucu)`,
   "190": `Yaklaşık AUD ${JULY_2026_190_491_BASE_COST_AUD.toLocaleString("tr-TR")}'tan itibaren (ana başvurucu)`,
   "491": `Yaklaşık AUD ${JULY_2026_190_491_BASE_COST_AUD.toLocaleString("tr-TR")}'tan itibaren (ana başvurucu)`,
-  "820": "AUD 11.710'dan itibaren (çoğu başvurucu) — geçici (820) ve kalıcı (801) aşamaları kapsar",
+  "820": `AUD 11.710'dan itibaren (çoğu başvurucu) — geçici (820) ve kalıcı (801) aşamaları kapsar. ${ONSHORE_CHARGE.reportNote.tr}`,
   "801": "Ayrı bir ücret yok — subclass 820 başvurusu kapsamında ödenmiştir",
 };
 
@@ -5337,7 +5338,7 @@ function buildFinancialRoadmap(
       estimateType: "official_fee",
       amountLabel: "AUD 5,750",
       explanation:
-        "CRITICAL FINANCIAL ALERT: Note that as of the July 2026 schedule, the base application charge for the Temporary Graduate Visa (Subclass 485) has risen sharply to 5,750 AUD. Maximizing this costly visa window for targeted 190/491 PR points optimization is highly critical.",
+        "CRITICAL FINANCIAL ALERT: Note that as of the July 2026 schedule, the base application charge for the Temporary Graduate Visa (Subclass 485) has risen sharply to 5,750 AUD. Maximizing this costly visa window for targeted 190/491 PR points optimization is highly critical. " + ONSHORE_CHARGE.reportNote.en,
     });
   }
 
@@ -7691,8 +7692,8 @@ function buildPartnerReadinessReport(input: ReadinessInput, country: "AU" | "CA"
           estimateType: "official_fee" as const,
           amountLabel: "AUD 11,710",
           explanation: isTr
-            ? "Asıl başvuru sahibi için hükümet harcı (820 ve 801 aşamalarını kapsar), 1 Temmuz 2026 itibariyle güncel."
-            : "Base government fee for main applicant (covering both subclass 820 and 801 stages), updated July 1, 2026."
+            ? `Asıl başvuru sahibi için hükümet harcı (820 ve 801 aşamalarını kapsar), 1 Temmuz 2026 itibariyle güncel. ${ONSHORE_CHARGE.reportNote.tr}`
+            : `Base government fee for main applicant (covering both subclass 820 and 801 stages), updated July 1, 2026. ${ONSHORE_CHARGE.reportNote.en}`
         },
         {
           category: isTr ? "Diğer Maliyetler (Tahmini)" : "Other costs (est.)",

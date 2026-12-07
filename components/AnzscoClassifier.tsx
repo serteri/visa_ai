@@ -5,6 +5,7 @@ import { CheckCircle2, FileText, Loader2, UploadCloud, XCircle } from "lucide-re
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { isFreeGuideSlug } from "@/lib/lead-magnets";
 import { PdfDownloadModal, type PdfProduct } from "@/components/PdfDownloadModal";
 import { getProductPriceDisplay } from "@/lib/pricing";
 import { TermsGate, TermsGateLink } from "@/components/terms-gate";
@@ -285,7 +286,8 @@ export function AnzscoClassifier({ initialLocale }: AnzscoClassifierProps) {
     };
   }, [status, modalSlug]);
 
-  const slotsExhausted = slotStatus?.isFree === false;
+  // The two guides are free without a limit (isFreeGuideSlug), so the CTA never switches to a price or a slot count.
+  const slotsExhausted = !isFreeGuideSlug(modalSlug) && slotStatus?.isFree === false;
 
   // Thin wrapper around the shared TermsGate component (also used by
   // PdfDownloadModal) so both consumers stay in sync rather than drifting
@@ -567,10 +569,10 @@ export function AnzscoClassifier({ initialLocale }: AnzscoClassifierProps) {
               ) : (
                 <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-700">
                   {locale === "tr"
-                    ? `🎁 Ücretsiz — ${slotStatus?.freeRemaining ?? ""} slot kaldı`
+                    ? "🎁 Ücretsiz"
                     : locale === "zh"
-                      ? `🎁 免费 — 剩 ${slotStatus?.freeRemaining ?? ""} 个名额`
-                      : `🎁 Free while slots last — ${slotStatus?.freeRemaining ?? ""} left`}
+                      ? "🎁 免费"
+                      : "🎁 Free"}
                 </div>
               )}
 

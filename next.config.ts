@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
         destination: "/guide",
         permanent: true,
       },
+      // /australia-guide exists in English and Turkish only (the two comprehensive guides): the Chinese URL goes to the English page.
+      {
+        source: "/zh-Hans/australia-guide",
+        destination: "/australia-guide",
+        permanent: true,
+      },
     ];
   },
 };

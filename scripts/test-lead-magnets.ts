@@ -161,7 +161,11 @@ for (const L of LOCALES) {
   const r = await handlePdfDownload({ body: body({ locale: "tr" }), ip: "5.5.5.5" }, deps({ countByIpAndSlug: async () => 1 }).d);
   t("a second request from the same IP for the same file -> 409, localised", r.status === 409 && r.json.alreadyDownloaded === true && r.json.error === pick(FORM_TEXT.alreadyDownloaded, "tr"));
   const r2 = await handlePdfDownload({ body: body(), ip: "5.5.5.6" }, deps({ countRealTotal: async () => FREE_LIMIT }).d);
-  t("the free quota is full -> 402 paymentRequired", r2.status === 402 && r2.json.paymentRequired === true);
+  t("the free quota is full -> 402 paymentRequired (occupation list only)", r2.status === 402 && r2.json.paymentRequired === true);
+  for (const slug of [PDF_SLUGS.turkish, PDF_SLUGS.global]) {
+    const rg = await handlePdfDownload({ body: body({ slug }), ip: "5.5.5.8" }, deps({ countRealTotal: async () => FREE_LIMIT + 50 }).d);
+    t(`${slug}: the Comprehensive Guide stays free after the pool limit (no 402)`, rg.status === 200);
+  }
   const r3 = await handlePdfDownload({ body: body(), ip: "5.5.5.7" }, deps({ isExcludedEmail: () => true, countByIpAndSlug: async () => 9, countRealTotal: async () => 99 }).d);
   t("an admin/test address bypasses the IP and quota limits", r3.status === 200);
 }
