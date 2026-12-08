@@ -83,3 +83,22 @@ export const ONSHORE_CHARGE = {
     zh: "2026 年 11 月 28 日起在澳大利亚境内递交：除非获豁免，每人另加 A$1,500（境内申请费）。",
   },
 };
+
+/** Subclass pages whose single "Visa Fee" is the offshore figure and has an onshore counterpart (500, 485, 820/801). */
+const ONSHORE_AFFECTED_PAGES = new Set(["500", "485", "820"]);
+
+/** Base cost when lodged onshore from 28 November 2026 (offshore base + the charge), or null if the subclass is not affected. */
+export function onshoreFeeFor(subclass: string, offshoreFee: number): number | null {
+  return ONSHORE_AFFECTED_PAGES.has(subclass) && offshoreFee > 0 ? offshoreFee + ONSHORE_CHARGE_AUD : null;
+}
+
+export const ONSHORE_FEE_LABELS = {
+  offshore: { en: "Offshore (outside Australia)", tr: "Offshore (Avustralya dışında)", zh: "境外递交" },
+  onshore: { en: "Onshore (inside Australia)", tr: "Onshore (Avustralya içinde)", zh: "境内递交" },
+  from: { en: "from 28 Nov 2026", tr: "28 Kas 2026'dan itibaren", zh: "2026 年 11 月 28 日起" },
+  exempt: {
+    en: "Exempt: eligible Pacific Island/Timor-Leste passports; for 500 also ASEAN passports and ELICOS/non-award.",
+    tr: "Muaf: uygun Pasifik Adaları/Doğu Timor pasaportları; 500 için ayrıca ASEAN pasaportları ve ELICOS/non-award.",
+    zh: "豁免：符合条件的太平洋岛国/东帝汶护照；500 另含东盟护照及 ELICOS/非学历课程。",
+  },
+} as const;

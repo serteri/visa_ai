@@ -1,3 +1,4 @@
+import { ONSHORE_CHARGE_AUD, ONSHORE_FEE_LABELS, onshoreFeeFor } from "@/lib/guides/onshore-charge";
 import type { Metadata } from "next";
 import { RichOccupationLinks } from "@/components/occupations/rich-occupation-links";
 import Link from "next/link";
@@ -182,7 +183,14 @@ export default async function AustraliaVisasPage({ params }: PageProps) {
                       <Clock className="h-3.5 w-3.5 text-slate-400" />
                       <span>{localizeProcessing(v)}</span>
                     </div>
-                    <div className="flex items-center gap-1 font-semibold text-slate-700 dark:text-zinc-300"><span>{fromLabel} {feeText}</span></div>
+                    <div className="flex flex-col font-semibold text-slate-700 dark:text-zinc-300">
+                      <span>{fromLabel} {feeText}{onshoreFeeFor(String(v.subclass).split("_")[0], v.fee) !== null ? ` · ${ONSHORE_FEE_LABELS.offshore[isTr ? "tr" : isZh ? "zh" : "en"]}` : ""}</span>
+                      {onshoreFeeFor(String(v.subclass).split("_")[0], v.fee) !== null && (
+                        <span className="text-xs font-medium text-slate-500">
+                          {new Intl.NumberFormat(locale === "zh-Hans" ? "zh-CN" : locale === "tr" ? "tr-TR" : "en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 }).format(v.fee + ONSHORE_CHARGE_AUD)} {ONSHORE_FEE_LABELS.onshore[isTr ? "tr" : isZh ? "zh" : "en"]}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="mt-4 flex items-center justify-end text-xs font-bold text-indigo-600 group-hover:translate-x-1 transition-transform dark:text-indigo-400">

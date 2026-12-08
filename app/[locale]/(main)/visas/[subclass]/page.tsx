@@ -10,6 +10,7 @@ import { VisaPdfDownloadCard } from "@/components/visa-pdf-download-card";
 import { getTranslations } from "@/lib/i18n/get-translations";
 import { activeLocales, type Locale } from "@/lib/i18n/config";
 import visaDetails from "@/src/data/visa-details.json";
+import { ONSHORE_FEE_LABELS, onshoreFeeFor } from "@/lib/guides/onshore-charge";
 import subclass186Raw from "@/src/data/visas/subclass-186.json";
 import { ResearchLinks } from "@/components/research-links";
 import { Breadcrumbs, jsonLd } from "@/components/seo/breadcrumbs";
@@ -342,6 +343,24 @@ export default async function VisaSubclassPage({ params }: PageProps) {
       : [];
   const pdfSnapshotUrls = visa.pdfSnapshotUrls?.filter((url) => Boolean(url)) ?? [];
   const fee = formatFee(locale, visa.fee, subclass);
+  const onshoreFee = onshoreFeeFor(normalizedSubclass, visa.fee);
+  const lk = locale === "tr" ? "tr" : locale === "zh-Hans" ? "zh" : "en";
+  const feeBlock = onshoreFee === null ? (
+    <>{fee}</>
+  ) : (
+    <span className="block space-y-1" data-onshore-split>
+      <span className="block">
+        {fee} <span className="text-xs font-medium text-slate-500">{ONSHORE_FEE_LABELS.offshore[lk]}</span>
+      </span>
+      <span className="block">
+        {formatFee(locale, onshoreFee, subclass)}{" "}
+        <span className="text-xs font-medium text-slate-500">
+          {ONSHORE_FEE_LABELS.onshore[lk]}, {ONSHORE_FEE_LABELS.from[lk]}
+        </span>
+      </span>
+      <span className="block text-xs font-normal text-slate-500">{ONSHORE_FEE_LABELS.exempt[lk]}</span>
+    </span>
+  );
   const minPointsText = getMinPointsLabel(translations, visa.minPoints);
   const feeConcessions = visa.feeConcessions ?? [];
   const pacificConcession = visa.pacificConcession;
@@ -439,7 +458,7 @@ export default async function VisaSubclassPage({ params }: PageProps) {
                     <DollarSign className="h-4 w-4 text-cyan-600" />
                     {visaFeeLabel}
                   </div>
-                  <p className="mt-2 text-2xl font-bold text-slate-950 dark:text-white">{fee}</p>
+                  <p className="mt-2 text-2xl font-bold text-slate-950 dark:text-white">{feeBlock}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
                   <div className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
@@ -491,7 +510,7 @@ export default async function VisaSubclassPage({ params }: PageProps) {
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {visaFeeLabel}
                 </p>
-                <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">{fee}</p>
+                <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">{feeBlock}</p>
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
