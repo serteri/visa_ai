@@ -84,7 +84,8 @@ function buildReportContext(reportData?: AssistantReportData): string {
   // risk indicators or state availability go to the model.
   const compactContext = {
     country: reportData.country ?? "AU",
-    user: reportData.user,
+    // name and email are deliberately not sent: the model does not need them to answer.
+    user: { currentCountry: reportData.user?.currentCountry, age: reportData.user?.age, occupation: reportData.user?.occupation },
     targetVisa: reportData.targetVisa,
     pointsEstimate: reportData.pointsEstimate,
   };

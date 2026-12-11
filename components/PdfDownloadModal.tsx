@@ -380,9 +380,9 @@ export function PdfDownloadModal({
 
             <p className="text-xs text-slate-700 text-center">
               {tx(
-                "Bilgileriniz yalnizca bu indirme icin kullanilir ve ucuncu taraflarla paylasilmaz.",
-                "Your details are used only for this download and are not shared with third parties.",
-                "您的信息仅用于本次下载，不会与第三方共享。"
+                "Bilgileriniz bu rehberi göndermek için kullanılır ve Gizlilik Politikamıza uygun şekilde işlenir.",
+                "Your details are used to send this guide and handled in accordance with our Privacy Policy.",
+                "您的信息用于发送本指南，并按照我们的隐私政策处理。"
               )}
             </p>
           </form>

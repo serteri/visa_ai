@@ -297,15 +297,15 @@ export function LeadMagnetForm({
           emailOnly
             ? tx(
                 <>
-                  <TermsGateLink href={publicPath(locale, "/legal")}>Gizlilik bilgilerini</TermsGateLink> ve{" "}
+                  <TermsGateLink href={publicPath(locale, "/privacy")}>Gizlilik bilgilerini</TermsGateLink> ve{" "}
                   <TermsGateLink href={publicPath(locale, "/terms")}>Kullanım Koşulları’nı</TermsGateLink> okuduğumu kabul ediyorum.
                 </>,
                 <>
-                  I acknowledge the <TermsGateLink href={publicPath(locale, "/legal")}>privacy information</TermsGateLink> and{" "}
+                  I acknowledge the <TermsGateLink href={publicPath(locale, "/privacy")}>privacy information</TermsGateLink> and{" "}
                   <TermsGateLink href={publicPath(locale, "/terms")}>Terms of Service</TermsGateLink>.
                 </>,
                 <>
-                  我已知悉<TermsGateLink href={publicPath(locale, "/legal")}>隐私信息</TermsGateLink>和
+                  我已知悉<TermsGateLink href={publicPath(locale, "/privacy")}>隐私信息</TermsGateLink>和
                   <TermsGateLink href={publicPath(locale, "/terms")}>服务条款</TermsGateLink>。
                 </>
               )
@@ -349,21 +349,21 @@ export function LeadMagnetForm({
           ? tx(
               <>
                 Bilgilerinizi istenen PDF’i size ulaştırmak için kullanırız.{" "}
-                <TermsGateLink href={publicPath(locale, "/legal")}>Gizlilik bilgilerimize</TermsGateLink> bakın.
+                <TermsGateLink href={publicPath(locale, "/privacy")}>Gizlilik bilgilerimize</TermsGateLink> bakın.
               </>,
               <>
                 We use your details to deliver the requested PDF. See our{" "}
-                <TermsGateLink href={publicPath(locale, "/legal")}>privacy information</TermsGateLink>.
+                <TermsGateLink href={publicPath(locale, "/privacy")}>privacy information</TermsGateLink>.
               </>,
               <>
                 我们使用您的信息来发送您所请求的 PDF。请参阅我们的
-                <TermsGateLink href={publicPath(locale, "/legal")}>隐私信息</TermsGateLink>。
+                <TermsGateLink href={publicPath(locale, "/privacy")}>隐私信息</TermsGateLink>。
               </>
             )
           : tx(
-              "Bilgileriniz yalnızca bu indirme için kullanılır ve üçüncü taraflarla paylaşılmaz.",
-              "Your details are used only for this download and are not shared with third parties.",
-              "您的信息仅用于本次下载，不会与第三方共享。"
+              "Bilgileriniz bu rehberi göndermek için kullanılır ve Gizlilik Politikamıza uygun şekilde işlenir.",
+              "Your details are used to send this guide and handled in accordance with our Privacy Policy.",
+              "您的信息用于发送本指南，并按照我们的隐私政策处理。"
             )}
       </p>
     </form>

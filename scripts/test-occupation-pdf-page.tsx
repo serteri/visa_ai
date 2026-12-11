@@ -112,10 +112,10 @@ async function main() {
   check(!/combobox|Country code|Ülke kodu|国家区号|<select/.test(html), "there is no country-code selector");
   check(/name="full_name"/.test(html) && /name="email"/.test(html) && /type="checkbox"/.test(html) && /Send PDF to My Email/.test(html), "the form is Full Name, Email, the acknowledgement checkbox and 'Send PDF to My Email'");
   check(!/Your details are used only for this download|not shared with third parties|data processing policies|I agree to the/.test(html), "the 'not shared with third parties' claim and the old consent wording are gone");
-  const privacyLine = /We use your details to deliver the requested PDF\. See our <a [^>]*href="\/legal"[^>]*>privacy information<\/a>\./.test(html);
-  check(privacyLine, "privacy line: 'We use your details to deliver the requested PDF. See our privacy information.' with 'privacy information' linking to /legal");
-  check(/I acknowledge the <a [^>]*href="\/legal"[^>]*>privacy information<\/a> and\s*<a [^>]*href="\/terms"[^>]*>Terms of Service<\/a>\./.test(html), "acknowledgement: 'I acknowledge the privacy information and Terms of Service.' with links to /legal and /terms");
-  check(/<a [^>]*href="\/legal"/.test(html) && /<a [^>]*href="\/terms"/.test(html), "a privacy-information link and a Terms of Service link exist");
+  const privacyLine = /We use your details to deliver the requested PDF\. See our <a [^>]*href="\/privacy"[^>]*>privacy information<\/a>\./.test(html);
+  check(privacyLine, "privacy line: 'We use your details to deliver the requested PDF. See our privacy information.' with 'privacy information' linking to /privacy");
+  check(/I acknowledge the <a [^>]*href="\/privacy"[^>]*>privacy information<\/a> and\s*<a [^>]*href="\/terms"[^>]*>Terms of Service<\/a>\./.test(html), "acknowledgement: 'I acknowledge the privacy information and Terms of Service.' with links to /privacy and /terms");
+  check(/<a [^>]*href="\/privacy"/.test(html) && /<a [^>]*href="\/terms"/.test(html), "a privacy-information link and a Terms of Service link exist");
   check(!/newsletter|marketing|subscribe|promotional|special offers|updates and offers/i.test(t), "no marketing-consent or newsletter language was introduced");
   check(!/urgent|hurry|limited time|only \d+ left|countdown|instant/i.test(t), "no urgency, scarcity or 'instant' claims");
   const value = "The PDF gives you one reference table covering 690 occupation entries, with each entry’s ANZSCO code, list placement, relevant visa subclasses, assessing authority and source date.";
@@ -134,7 +134,7 @@ async function main() {
   check(t.includes("compiled 8 October 2026") && t.includes("not an official government PDF") && t.includes("current Home Affairs information remains authoritative") && t.includes("compiled by LogiVisa from official sources"), "the disclaimer concept is intact (LogiVisa-compiled, dated, official sources, not an official PDF, Home Affairs authoritative)");
   for (const loc of ["tr", "zh-Hans"] as const) {
     const h = await render(pdf, loc);
-    check(!/name="phone"/.test(h) && !/combobox/.test(h) && h.includes(`href="/${loc}/legal"`) && h.includes(`href="/${loc}/terms"`), `${loc}: no phone field; the privacy and terms links keep the locale prefix`);
+    check(!/name="phone"/.test(h) && !/combobox/.test(h) && h.includes(`href="/${loc}/privacy"`) && h.includes(`href="/${loc}/terms"`), `${loc}: no phone field; the privacy and terms links keep the locale prefix`);
     check(!/I acknowledge|We use your details|Send PDF to My Email/.test(noTags(h)), `${loc}: the new wording is localized`);
   }
 
@@ -164,7 +164,7 @@ async function main() {
   const nameless = await handlePdfDownload({ body: { ...body, full_name: "" }, ip: "203.0.113.10" }, deps);
   check(nameless.status === 400, "a missing name is still rejected (validation unchanged)");
   const defaultHtml = renderToStaticMarkup(<LeadMagnetForm locale="en" documentId="csol-2026" documentName="x" />);
-  check(/name="phone"/.test(defaultHtml) && /Phone Number \(Optional\)/.test(defaultHtml) && /Your details are used only for this download/.test(defaultHtml) && /Send to My Email/.test(defaultHtml) && !/Send PDF to My Email/.test(defaultHtml), "every other lead form keeps its phone field and wording (the change is opt-in)");
+  check(/name="phone"/.test(defaultHtml) && /Phone Number \(Optional\)/.test(defaultHtml) && /Your details are used to send this guide and handled in accordance with our Privacy Policy/.test(defaultHtml) && /Send to My Email/.test(defaultHtml) && !/Send PDF to My Email/.test(defaultHtml), "every other lead form keeps its phone field and wording (the change is opt-in)");
   check(!/phone/i.test(readFileSync("components/occupations/occupation-pdf-events.tsx", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*/g, "")), "no phone reference exists in the page's analytics");
 
   console.log("\n7. PDF -> tools conversion: clickable links in the PDF, tool links on the landing page");
